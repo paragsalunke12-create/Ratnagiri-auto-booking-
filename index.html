@@ -26,24 +26,36 @@ main{max-width:1100px;margin:auto;padding:22px 16px 48px}
 .hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.12;margin:10px 0}
 .hero p{max-width:600px;color:#e5f4ee}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;border:0;border-radius:12px;padding:12px 18px;font-weight:800;cursor:pointer;font-size:.98rem;transition:transform .12s ease,opacity .15s ease}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;border:0;border-radius:12px;padding:12px 18px;font-weight:800;cursor:pointer;font-size:.98rem;transition:transform .12s ease,opacity .15s ease,background .15s ease}
 .btn:active{transform:scale(.98)}
 .primary{background:var(--gold);color:#2d2615}
 .secondary{background:white;color:var(--brand2)}
 .outline{background:#ffffff1a;color:white;border:1px solid #ffffff66}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:14px;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:14px;margin:18px 0}
 .card{background:white;border:1px solid #e4e9e6;border-radius:16px;padding:18px;box-shadow:0 4px 16px #10251a08}
-.pkg-card{display:flex;flex-direction:column}
+.pkg-card{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.pkg-body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
 .pkg-card .pkg-btn{margin-top:auto;width:100%;background:#e8f4ee;color:var(--brand2);padding:10px 14px;font-size:.94rem}
 .pkg-card .pkg-btn:hover{background:var(--brand);color:white}
+.photo-box{position:relative;width:100%;aspect-ratio:16/10;background:linear-gradient(135deg,#d8ece3,#eaf4ef);overflow:hidden}
+.photo-box img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}
+.gallery-card:hover .photo-box img,.pkg-card:hover .photo-box img{transform:scale(1.04)}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px;margin:18px 0}
+.gallery-card{background:white;border:1px solid #e4e9e6;border-radius:16px;overflow:hidden;box-shadow:0 4px 16px #10251a08;display:flex;flex-direction:column}
+.gallery-body{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
+.gallery-body h3{margin:0 0 5px;font-size:1.08rem}
+.gallery-body p{margin:0 0 12px;font-size:.9rem}
+.spot-btn{margin-top:auto;width:100%;background:#f1f6f3;color:var(--brand2);border:1px solid #d5e6dd;border-radius:10px;padding:9px 12px;font-weight:750;font-size:.9rem;cursor:pointer;transition:background .15s ease,color .15s ease}
+.spot-btn:hover{background:var(--brand);color:white;border-color:var(--brand)}
 .card h2,.card h3{margin:0 0 8px}
 .muted{color:var(--muted)}
-section{margin-top:30px}
+section{margin-top:32px}
 section>h2{font-size:1.55rem;margin:0 0 8px}
+.subhead{font-size:1.05rem;margin:18px 0 10px;color:var(--ink)}
 .package-price{font-size:1.35rem;font-weight:850;color:var(--brand2);margin:8px 0 4px}
 .tag{display:inline-block;align-self:flex-start;background:#e8f4ee;color:#075e45;border-radius:99px;padding:4px 9px;font-size:.8rem;font-weight:750;margin-bottom:8px}
 .places{display:flex;flex-wrap:wrap;gap:8px}
-.place{background:white;border:1px solid #dfe8e2;border-radius:999px;padding:8px 12px;font-weight:650}
+.place{background:white;border:1px solid #dfe8e2;border-radius:999px;padding:8px 12px;font-weight:650;font-size:.93rem}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
 label{font-weight:700;font-size:.94rem;display:block;margin-bottom:5px}
 input,select,textarea{width:100%;border:1px solid #cbd5d0;border-radius:10px;padding:12px;font:inherit;background:white;color:var(--ink)}
@@ -103,51 +115,127 @@ a.tel{color:inherit;font-weight:800;font-size:1.1rem}
 <p class="muted" data-mr="खालील दर हे सुरुवातीचे अंदाजित दर आहेत. अंतिम भाडे प्रवासाचे अंतर, वेळ, प्रतीक्षा आणि उपलब्धतेनुसार WhatsApp/फोनवर निश्चित केले जाईल." data-en="These are indicative starting prices. Final fare depends on distance, duration, waiting time, and availability and will be confirmed by phone or WhatsApp.">खालील दर हे सुरुवातीचे अंदाजित दर आहेत. अंतिम भाडे प्रवासाचे अंतर, वेळ, प्रतीक्षा आणि उपलब्धतेनुसार WhatsApp/फोनवर निश्चित केले जाईल.</p>
 <div class="grid">
   <article class="card pkg-card">
-    <span class="tag" data-mr="शहर दर्शन" data-en="City sightseeing">शहर दर्शन</span>
-    <h3 data-mr="रत्नागिरी शहर दर्शन" data-en="Ratnagiri City Tour">रत्नागिरी शहर दर्शन</h3>
-    <p class="muted" data-mr="रत्नदुर्ग, थिबा पॅलेस, टिळक जन्मस्थान आणि परिसर." data-en="Ratnadurg Fort, Thibaw Palace, Tilak birthplace, and nearby spots.">रत्नदुर्ग, थिबा पॅलेस, टिळक जन्मस्थान आणि परिसर.</p>
-    <div class="package-price" data-mr="₹799 पासून" data-en="From ₹799">₹799 पासून</div>
-    <p class="note" data-mr="अंदाजे ३ तास · अंतिम दर पुष्टीने" data-en="Approx. 3 hours · fare subject to confirmation">अंदाजे ३ तास · अंतिम दर पुष्टीने</p>
-    <button type="button" class="btn pkg-btn" data-pkg-mr="रत्नागिरी शहर दर्शन पॅकेज" data-pkg-en="Ratnagiri City Tour Package" data-mr="हे पॅकेज निवडा" data-en="Select Package">हे पॅकेज निवडा</button>
+    <div class="photo-box"><img src="ratnadurg.jpg" alt="रत्नदुर्ग किल्ला" loading="lazy" onerror="this.style.display='none'"></div>
+    <div class="pkg-body">
+      <span class="tag" data-mr="शहर दर्शन" data-en="City sightseeing">शहर दर्शन</span>
+      <h3 data-mr="रत्नागिरी शहर दर्शन" data-en="Ratnagiri City Tour">रत्नागिरी शहर दर्शन</h3>
+      <p class="muted" data-mr="रत्नदुर्ग किल्ला, थिबा पॅलेस, मांडवी बीच, टिळक जन्मस्थान आणि परिसर." data-en="Ratnadurg Fort, Thibaw Palace, Mandvi Beach, Tilak birthplace, and nearby spots.">रत्नदुर्ग किल्ला, थिबा पॅलेस, मांडवी बीच, टिळक जन्मस्थान आणि परिसर.</p>
+      <div class="package-price" data-mr="₹799 पासून" data-en="From ₹799">₹799 पासून</div>
+      <p class="note" data-mr="अंदाजे ३ तास · अंतिम दर पुष्टीने" data-en="Approx. 3 hours · fare subject to confirmation">अंदाजे ३ तास · अंतिम दर पुष्टीने</p>
+      <button type="button" class="btn pkg-btn" data-pkg-mr="रत्नागिरी शहर दर्शन पॅकेज" data-pkg-en="Ratnagiri City Tour Package" data-mr="हे पॅकेज निवडा" data-en="Select Package">हे पॅकेज निवडा</button>
+    </div>
   </article>
 
   <article class="card pkg-card">
-    <span class="tag" data-mr="निसर्ग व समुद्रकिनारा" data-en="Nature &amp; coast">निसर्ग व समुद्रकिनारा</span>
-    <h3 data-mr="पावस दर्शन" data-en="Pawas Tour">पावस दर्शन</h3>
-    <p class="muted" data-mr="पावस आणि आसपासच्या निवडक ठिकाणांसाठी." data-en="A visit to Pawas and selected nearby places.">पावस आणि आसपासच्या निवडक ठिकाणांसाठी.</p>
-    <div class="package-price" data-mr="₹999 पासून" data-en="From ₹999">₹999 पासून</div>
-    <p class="note" data-mr="अंदाजे ३–४ तास · अंतिम दर पुष्टीने" data-en="Approx. 3–4 hours · fare subject to confirmation">अंदाजे ३–४ तास · अंतिम दर पुष्टीने</p>
-    <button type="button" class="btn pkg-btn" data-pkg-mr="पावस दर्शन पॅकेज" data-pkg-en="Pawas Tour Package" data-mr="हे पॅकेज निवडा" data-en="Select Package">हे पॅकेज निवडा</button>
+    <div class="photo-box"><img src="pawas.jpg" alt="पावस" loading="lazy" onerror="this.style.display='none'"></div>
+    <div class="pkg-body">
+      <span class="tag" data-mr="निसर्ग व अध्यात्म" data-en="Nature &amp; spiritual">निसर्ग व अध्यात्म</span>
+      <h3 data-mr="पावस दर्शन" data-en="Pawas Tour">पावस दर्शन</h3>
+      <p class="muted" data-mr="स्वामी स्वरूपानंद समाधी मंदिर, पावस आणि आसपासची निवडक ठिकाणे." data-en="Swami Swaroopanand Samadhi Mandir, Pawas, and selected nearby spots.">स्वामी स्वरूपानंद समाधी मंदिर, पावस आणि आसपासची निवडक ठिकाणे.</p>
+      <div class="package-price" data-mr="₹999 पासून" data-en="From ₹999">₹999 पासून</div>
+      <p class="note" data-mr="अंदाजे ३–४ तास · अंतिम दर पुष्टीने" data-en="Approx. 3–4 hours · fare subject to confirmation">अंदाजे ३–४ तास · अंतिम दर पुष्टीने</p>
+      <button type="button" class="btn pkg-btn" data-pkg-mr="पावस दर्शन पॅकेज" data-pkg-en="Pawas Tour Package" data-mr="हे पॅकेज निवडा" data-en="Select Package">हे पॅकेज निवडा</button>
+    </div>
   </article>
 
   <article class="card pkg-card">
-    <span class="tag" data-mr="लोकप्रिय पर्यटन" data-en="Popular trip">लोकप्रिय पर्यटन</span>
-    <h3 data-mr="आरे-वारे – गणपतीपुळे" data-en="Aare-Ware – Ganpatipule">आरे-वारे – गणपतीपुळे</h3>
-    <p class="muted" data-mr="समुद्रकिनारा आणि गणपतीपुळे दर्शन." data-en="Coastal views and a visit to Ganpatipule.">समुद्रकिनारा आणि गणपतीपुळे दर्शन.</p>
-    <div class="package-price" data-mr="₹1,899 पासून" data-en="From ₹1,899">₹1,899 पासून</div>
-    <p class="note" data-mr="अंदाजे ६–८ तास · अंतिम दर पुष्टीने" data-en="Approx. 6–8 hours · fare subject to confirmation">अंदाजे ६–८ तास · अंतिम दर पुष्टीने</p>
-    <button type="button" class="btn pkg-btn" data-pkg-mr="आरे-वारे – गणपतीपुळे पॅकेज" data-pkg-en="Aare-Ware – Ganpatipule Package" data-mr="हे पॅकेज निवडा" data-en="Select Package">हे पॅकेज निवडा</button>
+    <div class="photo-box"><img src="ganpatipule.jpg" alt="गणपतीपुळे" loading="lazy" onerror="this.style.display='none'"></div>
+    <div class="pkg-body">
+      <span class="tag" data-mr="लोकप्रिय पर्यटन" data-en="Popular trip">लोकप्रिय पर्यटन</span>
+      <h3 data-mr="आरे-वारे – गणपतीपुळे" data-en="Aare-Ware – Ganpatipule">आरे-वारे – गणपतीपुळे</h3>
+      <p class="muted" data-mr="आरे-वारे समुद्रकिनारा, निसर्गरम्य मार्ग आणि गणपतीपुळे दर्शन." data-en="Aare-Ware coastal road, beach views, and Ganpatipule visit.">आरे-वारे समुद्रकिनारा, निसर्गरम्य मार्ग आणि गणपतीपुळे दर्शन.</p>
+      <div class="package-price" data-mr="₹1,899 पासून" data-en="From ₹1,899">₹1,899 पासून</div>
+      <p class="note" data-mr="अंदाजे ६–८ तास · अंतिम दर पुष्टीने" data-en="Approx. 6–8 hours · fare subject to confirmation">अंदाजे ६–८ तास · अंतिम दर पुष्टीने</p>
+      <button type="button" class="btn pkg-btn" data-pkg-mr="आरे-वारे – गणपतीपुळे पॅकेज" data-pkg-en="Aare-Ware – Ganpatipule Package" data-mr="हे पॅकेज निवडा" data-en="Select Package">हे पॅकेज निवडा</button>
+    </div>
   </article>
 
   <article class="card pkg-card">
-    <span class="tag" data-mr="किल्ला व समुद्र" data-en="Fort &amp; coast">किल्ला व समुद्र</span>
-    <h3 data-mr="गणपतीपुळे – जयगड" data-en="Ganpatipule – Jaigad">गणपतीपुळे – जयगड</h3>
-    <p class="muted" data-mr="गणपतीपुळे आणि जयगड परिसरासाठी." data-en="For Ganpatipule and the Jaigad area.">गणपतीपुळे आणि जयगड परिसरासाठी.</p>
-    <div class="package-price" data-mr="₹2,299 पासून" data-en="From ₹2,299">₹2,299 पासून</div>
-    <p class="note" data-mr="अंदाजे ८–९ तास · अंतिम दर पुष्टीने" data-en="Approx. 8–9 hours · fare subject to confirmation">अंदाजे ८–९ तास · अंतिम दर पुष्टीने</p>
-    <button type="button" class="btn pkg-btn" data-pkg-mr="गणपतीपुळे – जयगड पॅकेज" data-pkg-en="Ganpatipule – Jaigad Package" data-mr="हे पॅकेज निवडा" data-en="Select Package">हे पॅकेज निवडा</button>
+    <div class="photo-box"><img src="jaigad.jpg" alt="जयगड किल्ला" loading="lazy" onerror="this.style.display='none'"></div>
+    <div class="pkg-body">
+      <span class="tag" data-mr="किल्ला व समुद्र" data-en="Fort &amp; coast">किल्ला व समुद्र</span>
+      <h3 data-mr="गणपतीपुळे – जयगड" data-en="Ganpatipule – Jaigad">गणपतीपुळे – जयगड</h3>
+      <p class="muted" data-mr="गणपतीपुळे, जयगड किल्ला आणि समुद्रकिनारा परिसरासाठी." data-en="For Ganpatipule, Jaigad Fort, and nearby coastal sights.">गणपतीपुळे, जयगड किल्ला आणि समुद्रकिनारा परिसरासाठी.</p>
+      <div class="package-price" data-mr="₹2,299 पासून" data-en="From ₹2,299">₹2,299 पासून</div>
+      <p class="note" data-mr="अंदाजे ८–९ तास · अंतिम दर पुष्टीने" data-en="Approx. 8–9 hours · fare subject to confirmation">अंदाजे ८–९ तास · अंतिम दर पुष्टीने</p>
+      <button type="button" class="btn pkg-btn" data-pkg-mr="गणपतीपुळे – जयगड पॅकेज" data-pkg-en="Ganpatipule – Jaigad Package" data-mr="हे पॅकेज निवडा" data-en="Select Package">हे पॅकेज निवडा</button>
+    </div>
   </article>
 </div>
 <p class="note" data-mr="टीप: हे प्रस्तावित चौकशी-दर आहेत; अधिकृत/निश्चित भाडे नाही. लांब पल्ल्याच्या जिल्हा सहलींसाठी अंतर व परवानगी तपासून स्वतंत्र कोटेशन दिले जाईल." data-en="Note: These are proposed enquiry rates, not official or guaranteed fares. Longer district trips require a separate quote after checking distance and applicable permissions.">टीप: हे प्रस्तावित चौकशी-दर आहेत; अधिकृत/निश्चित भाडे नाही. लांब पल्ल्याच्या जिल्हा सहलींसाठी अंतर व परवानगी तपासून स्वतंत्र कोटेशन दिले जाईल.</p>
 </section>
 
 <section>
-<h2 data-mr="रत्नागिरी जिल्ह्यातील पर्यटनस्थळे" data-en="Places to Explore in Ratnagiri District">रत्नागिरी जिल्ह्यातील पर्यटनस्थळे</h2>
+<h2 data-mr="रत्नागिरीतील प्रमुख पर्यटनस्थळे" data-en="Top Tourist Places in Ratnagiri">रत्नागिरीतील प्रमुख पर्यटनस्थळे</h2>
+<p class="muted" data-mr="खालील कोणत्याही पर्यटनस्थळासाठी रिक्षा प्रवास व दराची चौकशी करण्यासाठी त्या ठिकाणावर क्लिक करा." data-en="Tap any spot below to pre-fill your trip enquiry for that destination.">खालील कोणत्याही पर्यटनस्थळासाठी रिक्षा प्रवास व दराची चौकशी करण्यासाठी त्या ठिकाणावर क्लिक करा.</p>
+
+<div class="gallery-grid">
+  <article class="gallery-card">
+    <div class="photo-box"><img src="ganpatipule.jpg" alt="गणपतीपुळे" loading="lazy" onerror="this.style.display='none'"></div>
+    <div class="gallery-body">
+      <h3 data-mr="गणपतीपुळे" data-en="Ganpatipule">गणपतीपुळे</h3>
+      <p class="muted" data-mr="प्रसिद्ध स्वयंभू गणपती मंदिर आणि स्वच्छ समुद्रकिनारा." data-en="Famous Swayambhu Ganpati temple and scenic coastline.">प्रसिद्ध स्वयंभू गणपती मंदिर आणि स्वच्छ समुद्रकिनारा.</p>
+      <button type="button" class="spot-btn" data-spot-mr="गणपतीपुळे" data-spot-en="Ganpatipule" data-mr="येथे जाण्यासाठी चौकशी करा" data-en="Enquire for this trip">येथे जाण्यासाठी चौकशी करा</button>
+    </div>
+  </article>
+
+  <article class="gallery-card">
+    <div class="photo-box"><img src="aareware.jpg" alt="आरे-वारे बीच" loading="lazy" onerror="this.style.display='none'"></div>
+    <div class="gallery-body">
+      <h3 data-mr="आरे-वारे" data-en="Aare-Ware Beach">आरे-वारे</h3>
+      <p class="muted" data-mr="कोकणातील सर्वात सुंदर समुद्रकिनारा आणि घाटाचा प्रवास." data-en="One of Konkan's most scenic twin beaches and coastal drives.">कोकणातील सर्वात सुंदर समुद्रकिनारा आणि घाटाचा प्रवास.</p>
+      <button type="button" class="spot-btn" data-spot-mr="आरे-वारे" data-spot-en="Aare-Ware Beach" data-mr="येथे जाण्यासाठी चौकशी करा" data-en="Enquire for this trip">येथे जाण्यासाठी चौकशी करा</button>
+    </div>
+  </article>
+
+  <article class="gallery-card">
+    <div class="photo-box"><img src="pawas.jpg" alt="पावस" loading="lazy" onerror="this.style.display='none'"></div>
+    <div class="gallery-body">
+      <h3 data-mr="पावस" data-en="Pawas">पावस</h3>
+      <p class="muted" data-mr="स्वामी स्वरूपानंद समाधी मंदिराचे शांत आणि पवित्र स्थान." data-en="Peaceful spiritual town known for Swami Swaroopanand Samadhi Mandir.">स्वामी स्वरूपानंद समाधी मंदिराचे शांत आणि पवित्र स्थान.</p>
+      <button type="button" class="spot-btn" data-spot-mr="पावस" data-spot-en="Pawas" data-mr="येथे जाण्यासाठी चौकशी करा" data-en="Enquire for this trip">येथे जाण्यासाठी चौकशी करा</button>
+    </div>
+  </article>
+
+  <article class="gallery-card">
+    <div class="photo-box"><img src="jaigad.jpg" alt="जयगड किल्ला" loading="lazy" onerror="this.style.display='none'"></div>
+    <div class="gallery-body">
+      <h3 data-mr="जयगड किल्ला" data-en="Jaigad Fort">जयगड किल्ला</h3>
+      <p class="muted" data-mr="समुद्र आणि खाडीच्या संगमावरील ऐतिहासिक किल्ला व दीपगृह." data-en="Historic coastal fort and lighthouse overlooking the sea and creek.">समुद्र आणि खाडीच्या संगमावरील ऐतिहासिक किल्ला व दीपगृह.</p>
+      <button type="button" class="spot-btn" data-spot-mr="जयगड किल्ला" data-spot-en="Jaigad Fort" data-mr="येथे जाण्यासाठी चौकशी करा" data-en="Enquire for this trip">येथे जाण्यासाठी चौकशी करा</button>
+    </div>
+  </article>
+
+  <article class="gallery-card">
+    <div class="photo-box"><img src="ratnadurg.jpg" alt="रत्नदुर्ग किल्ला" loading="lazy" onerror="this.style.display='none'"></div>
+    <div class="gallery-body">
+      <h3 data-mr="रत्नदुर्ग किल्ला" data-en="Ratnadurg Fort">रत्नदुर्ग किल्ला</h3>
+      <p class="muted" data-mr="भगवती मंदिर, दीपगृह आणि अरबी समुद्राचे विहंगम दृश्य." data-en="Bhagwati temple, lighthouse, and panoramic Arabian Sea views.">भगवती मंदिर, दीपगृह आणि अरबी समुद्राचे विहंगम दृश्य.</p>
+      <button type="button" class="spot-btn" data-spot-mr="रत्नदुर्ग किल्ला" data-spot-en="Ratnadurg Fort" data-mr="येथे जाण्यासाठी चौकशी करा" data-en="Enquire for this trip">येथे जाण्यासाठी चौकशी करा</button>
+    </div>
+  </article>
+
+  <article class="gallery-card">
+    <div class="photo-box"><img src="thibaw.jpg" alt="थिबा पॅलेस" loading="lazy" onerror="this.style.display='none'"></div>
+    <div class="gallery-body">
+      <h3 data-mr="थिबा पॅलेस" data-en="Thibaw Palace">थिबा पॅलेस</h3>
+      <p class="muted" data-mr="ब्रह्मदेशाच्या राजाची ऐतिहासिक वास्तू आणि संग्रहालय." data-en="Historic palace of the exiled Burmese king with a museum and viewpoint.">ब्रह्मदेशाच्या राजाची ऐतिहासिक वास्तू आणि संग्रहालय.</p>
+      <button type="button" class="spot-btn" data-spot-mr="थिबा पॅलेस" data-spot-en="Thibaw Palace" data-mr="येथे जाण्यासाठी चौकशी करा" data-en="Enquire for this trip">येथे जाण्यासाठी चौकशी करा</button>
+    </div>
+  </article>
+
+  <article class="gallery-card">
+    <div class="photo-box"><img src="mandvi.jpg" alt="मांडवी बीच" loading="lazy" onerror="this.style.display='none'"></div>
+    <div class="gallery-body">
+      <h3 data-mr="मांडवी बीच" data-en="Mandvi Beach">मांडवी बीच</h3>
+      <p class="muted" data-mr="रत्नागिरी शहरातील लोकप्रिय समुद्रकिनारा आणि सूर्यास्ताचे ठिकाण." data-en="Ratnagiri city's popular seafront promenade and sunset spot.">रत्नागिरी शहरातील लोकप्रिय समुद्रकिनारा आणि सूर्यास्ताचे ठिकाण.</p>
+      <button type="button" class="spot-btn" data-spot-mr="मांडवी बीच" data-spot-en="Mandvi Beach" data-mr="येथे जाण्यासाठी चौकशी करा" data-en="Enquire for this trip">येथे जाण्यासाठी चौकशी करा</button>
+    </div>
+  </article>
+</div>
+
+<h3 class="subhead" data-mr="जिल्ह्यातील इतर पर्यटनस्थळे" data-en="Other Places in Ratnagiri District">जिल्ह्यातील इतर पर्यटनस्थळे</h3>
 <div class="places">
-  <span class="place" data-mr="गणपतीपुळे" data-en="Ganpatipule">गणपतीपुळे</span>
-  <span class="place" data-mr="पावस" data-en="Pawas">पावस</span>
-  <span class="place" data-mr="आरे-वारे" data-en="Aare-Ware">आरे-वारे</span>
-  <span class="place" data-mr="जयगड" data-en="Jaigad">जयगड</span>
   <span class="place" data-mr="गुहागर" data-en="Guhagar">गुहागर</span>
   <span class="place" data-mr="हेदवी" data-en="Hedvi">हेदवी</span>
   <span class="place" data-mr="वेळणेश्वर" data-en="Velneshwar">वेळणेश्वर</span>
@@ -251,6 +339,16 @@ document.querySelectorAll('.pkg-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     const pkgName = btn.dataset[lang === 'mr' ? 'pkgMr' : 'pkgEn'];
     document.getElementById('drop').value = pkgName;
+    document.getElementById('type').value = 'Tour package';
+    document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => document.getElementById('name').focus(), 450);
+  });
+});
+
+document.querySelectorAll('.spot-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const spotName = btn.dataset[lang === 'mr' ? 'spotMr' : 'spotEn'];
+    document.getElementById('drop').value = spotName;
     document.getElementById('type').value = 'Tour package';
     document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
     setTimeout(() => document.getElementById('name').focus(), 450);
